@@ -1,0 +1,62 @@
+<!-- INTERPOLATION -->
+<h3>INTERPOLATION</h3>
+<p>Hi my name's {{ name }}, and i'm {{ age() }} years old.</p>
+
+{{ age() }}
+
+<!-- PORPERTY BINDING -->
+<h3>PORPERTY BINDING</h3>
+<img [src]="src()" [alt]="src()" />
+<button [disabled]="isDisabled()" (dblclick)="disableBtn()">Submit</button><br /><br />
+
+<!-- EVENT BINDING -->
+<h3>EVENT BINDING</h3>
+<button (click)="increment(2)">Increment</button>
+<button (click)="reset()">reset</button>
+<button (click)="decrement(2)">Decrement</button>
+<p>{{ count }}</p>
+
+<!-- EVENT BINDING WITH SIGNALS -->
+<h3>EVENT BINDING WITH SIGNALS</h3>
+<button (click)="signalIncrement(2)">Increment</button>
+<button (click)="signalReset()">reset</button>
+<button (click)="signalDerement(2)">Decrement</button>
+<p>{{ signalCount() }}</p>
+
+<!-- TWO WAY BINDING -->
+<input
+  [ngModel]="employee"
+  (ngModelChange)="employee = $event"
+  placeholder="Enter you name..."
+/><br /><br />
+<input [(ngModel)]="employee" placeholder="Enter you name..." />
+<p>Bonjour, you name is {{ employee }}</p>
+
+<!-- COMPUTED SIGNALS -->
+<p>{{ price() }}$</p>
+<p>{{ qty() }}</p>
+
+<p>{{ total() }}$</p>
+
+<button (click)="update()">+1</button>
+<button (click)="prixUpdate()">+10</button>
+
+<!-- EXAMPLE -->
+<input [(ngModel)]="f_name" />
+<input [(ngModel)]="l_name" />
+
+<p>
+  {{ full_name() }}
+</p>
+
+<!-- EFFECT -->
+<button (click)="changeTask()">Change Task</button>
+<br>
+<br>
+<app-parent/>
+<br>
+<br>
+<app-fils/>
+
+<router-outlet />
+
